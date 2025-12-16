@@ -1,0 +1,107 @@
+﻿@page "/dashboard"
+@attribute [Authorize(Roles = "Admin, Administrator, Member, Investigator, Coordinator")]
+
+
+<PageTitle>Home</PageTitle>
+
+<div class="full-bg">
+    <div class="dashboard-content">
+
+        <div class="row g-4">
+            <div class="col-md-4">
+                <AuthorizeView Roles="Administrator, Member, Investigator, Coordinator">
+                <div class="card shadow" style="min-height: 200px;">
+                    <div class="card-body bg-success flex-column justify-content-center align-items-center px-5">
+                        <a href="/edocsigners" style="text-decoration: none; cursor: pointer;">
+                            <div class="row w-100">
+                                <div class="col-md-9 mt-2">
+                                    <div class="text-white mt-4">
+                                        <h1 class="h2 mb-1">@DashBoardData.SignatureEdocs</h1>
+                                        <p class="mb-0">@Localizer[nameof(Resource.SignableDocument)]</p>
+                                    </div>
+                                    <div class="mt-4 mb-0 w-100">
+                                        <div class="text-white text-start mb-0">
+                                            @Localizer[nameof(Resource.GoTo)]
+                                                <i class="fa fa-square-caret-right"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3 mt-2">
+                                    <div class="d-flex justify-content-center align-items-center" style="height: 100%;">
+                                            <i class="fa fa-signature" style="font-size: 6rem; color: #ffffff;"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                </AuthorizeView>
+            </div>
+
+            @* <div class="col-md-4">
+                <AuthorizeView Roles="Administrator">
+                    <div class="card shadow" style="min-height: 200px;">
+                        <div class="card-body bg-primary flex-column justify-content-center align-items-center px-5">
+                            <a href="/patientcontrol" style="text-decoration: none; cursor: pointer;">
+                                <div class="row w-100">
+                                    <div class="col-md-9 mt-2">
+                                        <div class="text-white mt-4">
+                                            <h1 class="h4 mb-1">@Localizer[nameof(Resource.PatientControl)]</h1>
+                                            <p class="mb-0">@Localizer[nameof(Resource.PatientControlText)]</p>
+                                        </div>
+                                        <div class="mt-4 mb-0 w-100">
+                                            <div class="text-white text-start mb-0">
+                                                @Localizer[nameof(Resource.GoTo)]
+                                                <i class="fa fa-square-caret-right"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3 mt-2">
+                                        <div class="d-flex justify-content-center align-items-center" style="height: 100%;">
+                                            <i class="fa fa-user" style="font-size: 6rem; color: #ffffff;"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </AuthorizeView>
+            </div>
+
+
+
+            <div class="col-md-4">
+                <AuthorizeView Roles="Administrator">
+                    <div class="card shadow" style="min-height: 200px;">
+                        <div class="card-body bg-warning flex-column justify-content-center align-items-center px-5">
+                            <a href="/patientbulks" style="text-decoration: none; cursor: pointer;">
+                                <div class="row w-100">
+                                    <div class="col-md-9 mt-2">
+                                        <div class="text-white mt-4">
+                                            <h1 class="h4 mb-1">@Localizer[nameof(Resource.UploadFile)]</h1>
+                                            <p class="mb-0">@Localizer[nameof(Resource.UploadPatient)]</p>
+                                        </div>
+                                        <div class="mt-4 mb-0 w-100">
+                                            <div class="text-white text-start mb-0">
+                                                @Localizer[nameof(Resource.GoTo)]
+                                                <i class="fa fa-square-caret-right"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3 mt-2">
+                                        <div class="d-flex justify-content-center align-items-center" style="height: 100%;">
+                                            <i class="fa fa-file-excel" style="font-size: 6rem; color: #ffffff;"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </AuthorizeView>
+            </div> *@
+
+        </div>
+    </div>
+</div>
+
+                                        

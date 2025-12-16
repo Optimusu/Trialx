@@ -1,0 +1,171 @@
+﻿@page "/edoccategories/{Id:guid}"
+@attribute [Authorize(Roles = "Administrator")]
+
+<div class="row">
+    <div class="col-md-12">
+        @if (Study is null)
+        {
+            <FullScreenSpinner IsVisible=true />
+        }
+        else
+        {
+            <div class="pt-4">
+                <div class="card shadow-lg p-4 mb-1" style="border-radius: 12px;">
+                    <h3 class="mb-4">@Study.FullStudy</h3>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+<div class="row">
+    <div class="col-md-4">
+        @if (EdocCategories is null)
+        {
+            <FullScreenSpinner IsVisible=true />
+        }
+        else
+        {
+            <div class="pt-2">
+                <div class="card shadow-lg p-4 mb-5" style="border-radius: 12px;">
+                    <h3 class="mb-4">@Localizer[nameof(Resource.EdocCategory)]</h3>
+
+                    <div class="row align-items-center mb-3">
+                        <div class="col-md-12 d-flex justify-content-start">
+                            <button class="btn btn-gradient-primary d-flex align-items-center gap-2" style="width:130px" @onclick="() => ShowModalAsync(Study.StudyId)">
+                                <i class="fa fa-plus-circle"></i> @Localizer[nameof(Resource.New)]
+                            </button>
+                        </div>
+                    </div>
+
+                    <hr />
+                    <GenericList MyList="EdocCategories">
+                        <Body>
+                            <div class="table-responsive">
+                                <table class="table table-hover table-striped align-middle">
+                                    <tbody>
+                                        @foreach (var item in EdocCategories!)
+                                        {
+                                            <tr class="hover-row">
+                                                <td>
+                                                    <button title="New Document" class="btn btn-outline-dark btn-sm" @onclick="() => ToggleEdocStudiesAsync(item.EdocCategoryId)">
+                                                        <i class="fa @(ExpandedCategories.ContainsKey(item.EdocCategoryId) && ExpandedCategories[item.EdocCategoryId] ? "fa-minus" : "fa-plus")"></i>
+                                                    </button>
+                                                </td>
+                                                <td>@item.Name</td>
+                                                <td colspan="3">
+                                                    <div class="d-flex align-items-center gap-2 hover-buttons">
+                                                        <ButtonGeneric TooTip="Sub Category" Icon="fa fa-plus" CssClass="btn-shadow-primary-gradient"
+                                                                       OnClick="() => ShowNewSubAsync(item.EdocCategoryId)" />
+                                                        <ButtonEdit OnClick="() => ShowModalAsync(item.EdocCategoryId, true)" />
+                                                        <ButtonDelete OnClick="() => DeleteAsync(item.EdocCategoryId)" />
+                                                    </div>
+                                                </td>
+                                            </tr>
+
+                                            @if (ExpandedCategories.ContainsKey(item.EdocCategoryId)
+                                                                                && ExpandedCategories[item.EdocCategoryId]
+                                                                                && EdocSubCategoryByCategory.TryGetValue(item.EdocCategoryId, out var subcategory)
+                                                                                && subcategory.Any())
+                                            {
+                                                <tr>
+                                                    <td colspan="5" style="background-color: lightgray;" class="border p-2">
+                                                        <ul class="list-group list-group-flush ms-4">
+                                                            @foreach (var itemSub in subcategory)
+                                                            {
+                                                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                                                    <div class="d-flex align-items-center">
+                                                                        <i class="fa fa-minus me-2 text-dark"></i>
+                                                                        <span>
+                                                                            <button class="btn btn-link p-0" @onclick="() => HandleSubcategoryClick(itemSub.EdocSubCategoryId, item.Name, itemSub.Name, itemSub.NameContainer!)">
+                                                                                @itemSub.Name
+                                                                            </button>
+                                                                        </span>
+                                                                    </div>
+
+                                                                    <div class="d-flex align-items-center gap-2 hover-buttons">
+                                                                        <ButtonGeneric TooTip="New Document" Icon="fa fa-file" CssClass="btn-shadow-primary-gradient"
+                                                                                       OnClick="() => ShowNewEdocAsync(itemSub.EdocSubCategoryId)" />
+                                                                        <ButtonEdit OnClick="() => ShowModalSubEditAsync(itemSub.EdocSubCategoryId)" />
+                                                                        <ButtonDelete OnClick="() => DeleteSubCategoryAsync(itemSub.EdocSubCategoryId)" />
+                                                                    </div>
+                                                                </li>
+                                                            }
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                            }
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        </Body>
+                    </GenericList>
+                </div>
+            </div>
+        }
+    </div>
+    <div class="col-md-8">
+        <div class="pt-2">
+            <div class="card shadow-lg p-4 mb-5" style="border-radius: 12px;">
+                <div class="row align-items-center mb-3">
+                    <div class="col-md-8 d-flex justify-content-start">
+                        <h3 class="mb-4">@TableEdocStudies</h3>
+                    </div>
+                    <div class="col-md-4 d-flex justify-content-end">
+                        <!-- Puedes agregar filtros o botones aquí -->
+                    </div>
+                </div>
+                <hr />
+                <GenericList MyList="EdocStudies">
+                    <Body>
+                        @foreach (var item in EdocStudies!)
+                        {
+                            <div class="card shadow-sm border rounded mb-3">
+                                <div class="card-body">
+                                    <div class="row">
+                                        <div class="col-md-6 mb-2">
+                                            <strong class="text-muted">Nombre</strong><br />
+                                            <span class="fw-semibold">@item.FileNameOriginal</span>
+                                        </div>
+                                        <div class="col-md-3 mb-2">
+                                            <strong class="text-muted">Estado</strong><br />
+                                            <span class="badge bg-secondary">@item.EdocStatus.ToString()</span>
+                                        </div>
+                                        <div class="col-md-3 mb-2">
+                                            <strong class="text-muted">Expire</strong><br />
+                                            <span class="badge bg-secondary">@item.DateExpiration</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-md-12 mb-2">
+                                            <strong class="text-muted">Comment</strong><br />
+                                            <span class="fw-semibold">@item.Comments</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-md-12 d-flex justify-content-end gap-2">
+                                            <ButtonGeneric Icon="fa fa-signature" TooTip="Signature" OnClick="() => SignDocAsync(item.EdocStudyId)" />
+                                            <span class="mx-1" style="width:1px;">|</span>
+                                            <ButtonGeneric Icon="fa fa-cloud-arrow-down" TooTip="Download" OnClick="() => DownDocAsync(item.File!, item.FileNameOriginal!)" />
+                                            <ButtonGeneric Icon="fa fa-eye" TooTip="Preview" OnClick="() => ViewDocAsync(item.File!, item.FileNameOriginal!)" />
+                                            <span class="mx-1" style="width:1px;">|</span>
+                                            <ButtonEdit TooTip="Edit" OnClick="() => ShowEditEdocAsync(item.EdocStudyId, true)" />
+                                            <ButtonDelete TooTip="Delete" OnClick="() => DeleteAsync(item.EdocStudyId)" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </Body>
+                </GenericList>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+
+

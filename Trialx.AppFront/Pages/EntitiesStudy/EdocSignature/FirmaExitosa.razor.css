@@ -1,0 +1,47 @@
+﻿.firma-exitosa-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 90vh;
+    background: linear-gradient(to right, #e0f7fa, #f1f8e9);
+}
+
+.firma-card {
+    background-color: white;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    text-align: center;
+    max-width: 500px;
+}
+
+.firma-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.firma-details ul {
+    list-style: none;
+    padding: 0;
+    margin-top: 1rem;
+}
+
+.firma-details li {
+    margin: 0.5rem 0;
+    font-size: 1.1rem;
+}
+
+.firma-btn {
+    margin-top: 1.5rem;
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+    background-color: #4caf50;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+    .firma-btn:hover {
+        background-color: #388e3c;
+    }

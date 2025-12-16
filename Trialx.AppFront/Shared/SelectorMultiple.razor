@@ -1,0 +1,63 @@
+﻿@using Trialx.Domain.Enum
+<div class="selector-wrapper @(Disabled ? "disabled-overlay" : "")">
+
+    <div class="selector-multiple">
+        <ul class="selectable-ul">
+            @foreach (var item in NoSeleccionados)
+            {
+                <li @onclick="@(() => Seleccionar(item))">@item.Name</li>
+            }
+        </ul>
+        <div class="selector-multiple-botones">
+            <button type="button" class="btn btn-gradient-primary" @onclick="SeleccionarTodo">>></button>
+            <button type="button" class="btn btn-gradient-primary" @onclick="DeseleccionarTodo">@removerTodoText</button>
+        </div>
+        <ul class="selectable-ul">
+            @foreach (var item in Seleccionados)
+            {
+                <li @onclick="@(() => Deseleccionar(item))">@item.Name</li>
+            }
+        </ul>
+    </div>
+</div>
+@code {
+    private string removerTodoText = "<<";
+
+    [CascadingParameter] public bool Disabled { get; set; }
+
+
+    [Parameter]
+    public List<GuidItemModel> NoSeleccionados { get; set; } = new List<GuidItemModel>();
+
+    [Parameter]
+    public List<GuidItemModel> Seleccionados { get; set; } = new List<GuidItemModel>();
+
+
+    private void Seleccionar(GuidItemModel item)
+    {
+        NoSeleccionados.Remove(item);
+        Seleccionados.Add(item);
+
+    }
+
+    private void Deseleccionar(GuidItemModel item)
+    {
+        Seleccionados.Remove(item);
+        NoSeleccionados.Add(item);
+
+    }
+
+    private void SeleccionarTodo()
+    {
+        Seleccionados.AddRange(NoSeleccionados);
+        NoSeleccionados.Clear();
+
+    }
+
+    private void DeseleccionarTodo()
+    {
+        NoSeleccionados.AddRange(Seleccionados);
+        Seleccionados.Clear();
+
+    }
+}

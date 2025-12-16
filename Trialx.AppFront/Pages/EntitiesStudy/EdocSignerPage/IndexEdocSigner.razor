@@ -1,0 +1,65 @@
+﻿@page "/edocsigners"
+@attribute [Authorize(Roles = "Administrator, Member, Investigator, Coordinator")]
+
+<div class="container pt-4">
+    <div class="card shadow-lg p-4 mb-5" style="border-radius: 12px;">
+        <h3 class="mb-4">@Localizer[nameof(Resource.DocumentSignature)]</h3>
+
+        <hr />
+        <GenericList MyList="EdocSigners">
+            <Body>
+                <div class="table-responsive">
+                    <table class="table table-hover table-striped align-middle">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>@Localizer[nameof(Resource.Name)]</th>
+                                <th>@Localizer[nameof(Resource.Study)]</th>
+                                <th>@Localizer[nameof(Resource.Date_Created)]</th>
+                                <th>@Localizer[nameof(Resource.Date_Expiration)]</th>
+                                <th>@Localizer[nameof(Resource.Name)]</th>
+                                <th></th>
+                                <th></th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in EdocSigners!)
+                            {
+                                <tr>
+                                    <td>@item.Usuario!.FullName</td>
+                                    <td>@item.EdocStudy!.EdocSubCategory!.Study!.FullStudy</td>
+                                    <td>@item.Created</td>
+                                    <td>@(item.EdocStudy?.DateExpiration is DateTime dt ? dt.ToString("MM/dd/yyyy") : item.EdocStudy?.DateExpiration)</td>
+                                    <td>@item.EdocStudy!.FileNameOriginal</td>
+                                    <td style="width:1px;">
+                                        <button title="Signature"
+                                                class="btn-shadow-black @(IsSignatureEnabled(item.EdocSignerId) ? "" : "btn-disabled")"
+                                                @onclick="() => SignDocAsync(item.EdocStudyId)"
+                                                disabled="@(!IsSignatureEnabled(item.EdocSignerId))">
+                                            <i class="fa fa-signature"></i>
+                                        </button>
+                                    </td>
+                                    <td style="width:1px;">
+                                        <span class="mx-1" style="width:1px;">|</span>
+                                    </td>
+                                    <td style="width:1px;">
+                                        <ButtonGeneric Icon="fa fa-eye" TooTip="Preview" OnClick="() => ViewDocAsync(item.EdocStudy.File!, item.EdocStudy.FileNameOriginal!, item.EdocStudy.EdocSubCategory!.NameContainer!, item.EdocSignerId)" />
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </Body>
+        </GenericList>
+        <!-- Tabla -->
+        <hr />
+        @if (EdocSigners is not null)
+        {
+            <!-- Paginación -->
+            <Pagination CurrentPage="CurrentPage"
+                        SelectedPage="SelectedPage"
+                        TotalPages="TotalPages" />
+        }
+    </div>
+</div>

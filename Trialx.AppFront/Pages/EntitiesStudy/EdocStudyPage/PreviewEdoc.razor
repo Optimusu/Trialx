@@ -1,0 +1,13 @@
+﻿@page "/previewEdoc/{idfile}"
+@attribute [Authorize]
+@layout EmptyLayout
+
+
+@if (!string.IsNullOrWhiteSpace(file))
+{
+    <iframe src="@file" class="fullscreen-iframe"></iframe>
+}
+
+
+
+

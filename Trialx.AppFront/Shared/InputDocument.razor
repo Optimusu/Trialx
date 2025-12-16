@@ -1,0 +1,26 @@
+﻿<div class="input-group">
+    <span class="input-group-text" style="width: 150px">
+        @Label
+    </span>
+    <input type="text"
+           class="form-control"
+           placeholder="@Localizer[nameof(Resource.SelectFile)]"
+           readonly
+           value="@FileName" />
+    <label class="input-group-btn">
+        <span class="btn btn-dark px-3">
+            @Localizer[nameof(Resource.Search)]
+            <InputFile OnChange="OnChange" class="d-none" accept="@AcceptExtensions" />
+        </span>
+    </label>
+</div>
+
+@if (!string.IsNullOrWhiteSpace(FileName))
+{
+    <div class="mt-2 text-muted">
+        @Localizer[nameof(Resource.Selected)]: <strong>@FileName</strong>
+    </div>
+}
+
+
+

@@ -1,0 +1,18 @@
+﻿<EditForm Model="StudyUserDTO" OnValidSubmit="OnSubmit">
+    <DataAnnotationsValidator />
+
+    <div class="mb-0">
+        <SelectorMultiple NoSeleccionados="StudyUserDTO.NotSelectedUser"
+                          Seleccionados="StudyUserDTO.SelectedUser" />
+    </div>
+
+    <!-- Botones -->
+    <div class="d-flex justify-content-center gap-3 mt-5">
+        <button type="submit" class="btn btn-gradient-primary" style="min-width: 160px;">
+            <i class="fa fa-floppy-disk me-2"></i> Save
+        </button>
+        <button class="btn btn-gradient-black" @onclick="ReturnAction" style="min-width: 160px;">
+            <i class="fa fa-arrow-left"></i> Back
+        </button>
+    </div>
+</EditForm>

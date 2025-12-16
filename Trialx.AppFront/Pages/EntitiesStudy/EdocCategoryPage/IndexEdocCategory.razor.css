@@ -1,0 +1,25 @@
+﻿/* Oculta los botones por defecto */
+.list-group-item .hover-buttons {
+    visibility: hidden;
+    opacity: 0;
+    transition: visibility 0.2s, opacity 0.2s ease;
+}
+
+/* Muestra los botones al hacer hover sobre el <li> */
+.list-group-item:hover .hover-buttons {
+    visibility: visible;
+    opacity: 1;
+}
+
+/* Oculta los botones por defecto */
+.hover-row .hover-buttons {
+    visibility: hidden;
+    opacity: 0;
+    transition: visibility 0.2s, opacity 0.2s ease;
+}
+
+/* Muestra los botones al hacer hover sobre la fila */
+.hover-row:hover .hover-buttons {
+    visibility: visible;
+    opacity: 1;
+}

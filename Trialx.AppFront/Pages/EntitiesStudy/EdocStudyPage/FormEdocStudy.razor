@@ -1,0 +1,108 @@
+﻿<EditForm Model="EdocStudy" OnValidSubmit="OnSubmit">
+    <DataAnnotationsValidator />
+
+    <div class="mb-2">
+        <div class="input-group">
+            <span class="input-group-text" style="width: 150px">
+                @Localizer[nameof(Resource.Title)]
+            </span>
+            <InputText class="form-control" placeholder="Document Title..." @bind-Value="EdocStudy.Title" />
+        </div>
+        <ValidationMessage For="@(() => EdocStudy.Title)" />
+    </div>
+
+    <div class="mb-2">
+        <div class="input-group">
+            <span class="input-group-text" style="width: 150px">
+                @Localizer[nameof(Resource.Version)]
+            </span>
+            <InputText class="form-control" placeholder="Document Title..." @bind-Value="EdocStudy.Version" />
+        </div>
+        <ValidationMessage For="@(() => EdocStudy.Version)" />
+    </div>
+
+    @if (ListStatus is null)
+    {
+        <Loading />
+    }
+    else
+    {
+        <div class="mb-2">
+            <div class="input-group">
+                <span class="input-group-text" style="width: 150px">@Localizer[nameof(Resource.Select_F_EdocStatus)]</span>
+                <select class="form-select" value="@selectStatus.Value" @onchange="EdocStatusChanged">
+                    @foreach (var item in ListStatus!)
+                    {
+                        <option value="@item.Value">@item.Name</option>
+                    }
+                </select>
+            </div>
+        </div>
+    }
+
+    <div class="mb-3">
+        <div class="input-group">
+            <span class="input-group-text" style="width: 150px">
+                @Localizer[nameof(Resource.HaveExpiration)]
+            </span>
+            <div class="d-flex align-items-center ps-3">
+                <InputCheckbox @bind-Value="EdocStudy.ShowExpiration" class="form-check-input me-2" />
+            </div>
+        </div>
+    </div>
+
+    <!-- Fecha fin -->
+    <div class="mb-2">
+        <div class="input-group">
+            <span class="input-group-text" style="width: 150px">@Localizer[nameof(Resource.Expiration)]</span>
+            <input type="date" class="form-control"
+                   @bind="EdocStudy.DateExpiration"
+                   min="@DateMin?.ToString("yyyy-MM-dd")"
+                   disabled="@(!EdocStudy.ShowExpiration)" />
+        </div>
+    </div>
+
+    <div class="mb-2">
+        <div class="input-group">
+            <span class="input-group-text" style="width: 150px">
+                @Localizer[nameof(Resource.Comments)]
+            </span>
+            <InputTextArea class="form-control" placeholder="Document Title..." @bind-Value="EdocStudy.Comments" />
+        </div>
+        <ValidationMessage For="@(() => EdocStudy.Comments)" />
+    </div>
+    <div class="mb-2">
+        <InputDocument Label="@Localizer[nameof(Resource.UploadDocument)]"
+                       AcceptExtensions=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.png,.jpg,.jpeg"
+                       FileSelected="HandleFile" />
+    </div>
+
+    <hr />
+
+    <div class="mb-2">
+        <div class="input-group">
+            <span class="input-group-text" style="width: 150px">
+                @Localizer[nameof(Resource.Signature)]
+            </span>
+            <div class="d-flex align-items-center ps-3">
+                <InputCheckbox @bind-Value="EdocStudy.Signing" class="form-check-input me-2" />
+            </div>
+        </div>
+    </div>
+
+
+    <div class="mb-3 d-flex align-items-center justify-content-center">
+        <CascadingValue Value="@(!EdocStudy.Signing)">
+            <SelectorMultiple NoSeleccionados="EdocStudy.NotSelectedUser"
+                              Seleccionados="EdocStudy.SelectedUser" />
+        </CascadingValue>
+    </div>
+
+    <hr />
+
+    <!-- Botones -->
+    <div class="d-flex justify-content-center gap-3 mt-5">
+        <ButtonFormSave />
+        <ButtonFormBack OnClick="ReturnAction" />
+    </div>
+</EditForm>
